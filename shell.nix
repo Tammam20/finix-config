@@ -106,10 +106,11 @@ in
     # Configure sane keyboard defaults.
     . /etc/zinputrc
 
-    ${''
-      # Extra colors for directory listings.
-      eval "$(${pkgs.coreutils}/bin/dircolors -b)"
-    ''}
+    # Extra colors for directory listings.
+    eval "$(${pkgs.coreutils}/bin/dircolors -b)"
+
+    # Enable compatibility with bash's completion system.
+    autoload -U bashcompinit && bashcompinit
 
 
     # Disable some features to support TRAMP.
