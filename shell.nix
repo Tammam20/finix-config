@@ -47,6 +47,10 @@ in
     export NIX_PATH="nixpkgs=${pkgs.path}"
   '';
 
+  #if [ -z "''${__NIXOS_SET_ENVIRONMENT_DONE-}" ]; then
+  #    . ${config.system.build.setEnvironment}
+  #fi
+
   environment.etc.zshenv.text = ''
     # /etc/zshenv: DO NOT EDIT -- this file has been generated automatically.
     # This file is read for all shells.
@@ -55,9 +59,6 @@ in
     if [ -n "''${__ETC_ZSHENV_SOURCED-}" ]; then return; fi
     __ETC_ZSHENV_SOURCED=1
 
-    #if [ -z "''${__NIXOS_SET_ENVIRONMENT_DONE-}" ]; then
-    #    . ${config.system.build.setEnvironment}
-    #fi
 
     HELPDIR="${pkgs.zsh}/share/zsh/$ZSH_VERSION/help"
 
