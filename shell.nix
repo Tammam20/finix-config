@@ -55,9 +55,9 @@ in
     if [ -n "''${__ETC_ZSHENV_SOURCED-}" ]; then return; fi
     __ETC_ZSHENV_SOURCED=1
 
-    if [ -z "''${__NIXOS_SET_ENVIRONMENT_DONE-}" ]; then
-        . ${config.system.build.setEnvironment}
-    fi
+    #if [ -z "''${__NIXOS_SET_ENVIRONMENT_DONE-}" ]; then
+    #    . ${config.system.build.setEnvironment}
+    #fi
 
     HELPDIR="${pkgs.zsh}/share/zsh/$ZSH_VERSION/help"
 
