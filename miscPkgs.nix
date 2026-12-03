@@ -111,7 +111,7 @@
     #pkgs.localsend
     #pkgs.appimage-run
     #pkgs.matugen
-    pkgs.zsh
+    #pkgs.zsh
     #pkgs.blesh
     #pkgs.inputs.noctalia.packages.${pkgs.stdenv.system}.default
     #inputs.serpantinum.packages.${pkgs.stdenv.system}.default
