@@ -18,7 +18,8 @@
       pkgs.xfconf
       pkgs.thunar
       pkgs.at-spi2-core
-      #pkgs.tumbler
+      pkgs.tumbler
+      pkgs.waybar
     ];
 
     # seatd and it's complements

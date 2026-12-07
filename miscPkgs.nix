@@ -14,6 +14,7 @@
     pkgs.waydroid-nftables
     pkgs.waydroid-helper
     pkgs.gnused
+    pkgs.tumbler
     pkgs.gcc
     pkgs.xdg-utils
     pkgs.adwaita-qt
