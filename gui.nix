@@ -45,7 +45,7 @@
     cups.drivers = [ pkgs.canon-capt ];
 
     # vpn
-    cloudflare-warp = true;
+    cloudflare-warp.enable = true;
 
   };
 
