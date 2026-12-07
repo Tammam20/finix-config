@@ -17,7 +17,7 @@
     # sets NIX_PATH env variable for ad hoc nix shells
     NIX_PATH.default = "nixpkgs=${pkgs.path}";
 
-    QT_QPA_PLATFORMTHEME.default = "gtk3";
+    QT_QPA_PLATFORMTHEME.default = "kde";
     QT_STYLE_OVERRIDE.default = "adwaita-dark";
   };
 
