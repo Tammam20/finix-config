@@ -57,7 +57,7 @@
 
       alias ls='ls --color=auto
       exec /run/current-system/sw/share/bash-completion/bash_completion
-      exec /run/current-system/sw/bin/gnome-keyring-daemon >/dev/null 2>&1'
+      exec /run/current-system/sw/bin/gnome-keyring-daemon --start  >/dev/null 2>&1'
     fi
   '';
 
