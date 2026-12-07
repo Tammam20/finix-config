@@ -10,7 +10,7 @@
 {
   imports = with modules; [
     acpid
-    android
+    #android
     avahi
     fstrim
     fcron

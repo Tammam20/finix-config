@@ -11,16 +11,14 @@
 {
   environment.systemPackages = [
     pkgs.androidenv.androidPkgs.platform-tools
-    pkgs.waydroid-nftables
-    pkgs.waydroid-helper
+    #pkgs.waydroid-nftables
+    #pkgs.waydroid-helper
     pkgs.gnused
     pkgs.tumbler
     pkgs.gcc
     pkgs.xdg-utils
     pkgs.adwaita-qt
     pkgs.adwaita-qt6
-    pkgs.qgnomeplatform
-    pkgs.qgnomeplatform-qt6
     #pkgs.bluez
     #pkgs.blueman
     #pkgs.vim

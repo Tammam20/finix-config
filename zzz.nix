@@ -25,7 +25,7 @@
     sleepOnPowerpress.event = "button/power";
   };
 
-  # no password for poweroff/reboot/zzz/ZZZ
+  # no password for running poweroff/reboot/zzz/ZZZ with sudo!
   providers.privileges.rules = [
     {
       command = "/run/current-system/sw/bin/poweroff";

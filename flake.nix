@@ -50,10 +50,12 @@
           ./t480.nix
           ./users.nix
           #./validity.nix
-          ./virtualisation.nix
+          #./virtualisation.nix
           ./zzz.nix
           community-modules.nixosModules.fastfetch
           community-modules.nixosModules.cups
+          community-modules.nixosModules.cloudflare-warp
+          #community-modules.nixosModules.preservation
           { nixpkgs.pkgs = pkgs; }
         ];
       };
