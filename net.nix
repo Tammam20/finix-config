@@ -20,6 +20,13 @@
     #bluetooth.enable = true;
     #bluetooth.settings.Policy.AutoEnable = false;
 
+    # printing
+    cups.enable = true;
+    cups.drivers = [ pkgs.canon-capt ];
+
+    # vpn
+    cloudflare-warp.enable = true;
+
   };
 
   # Set your time zone.

@@ -40,13 +40,6 @@
 
     #gardendevd.enable = true;
 
-    # printing
-    cups.enable = true;
-    cups.drivers = [ pkgs.canon-capt ];
-
-    # vpn
-    cloudflare-warp.enable = true;
-
   };
 
   # packages with required configurations
