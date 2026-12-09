@@ -14,7 +14,7 @@
     avahi
     fstrim
     fcron
-    #bluetooth
+    bluetooth
     gnome-keyring
     gvfs
     micro
