@@ -17,8 +17,8 @@
 
     iwd.enable = true;
 
-    #bluetooth.enable = true;
-    #bluetooth.settings.Policy.AutoEnable = false;
+    bluetooth.enable = true;
+    bluetooth.settings.Policy.AutoEnable = false;
 
     # printing
     cups.enable = true;
