@@ -20,9 +20,16 @@
   };
 
   services.acpid.handlers = {
-    sleepOnPowerpress.enable = true;
-    sleepOnPowerpress.action = "/run/current-system/sw/bin/poweroff";
-    sleepOnPowerpress.event = "button/power";
+    powerOffOnPowerPress.enable = true;
+    powerOffOnPowerPress.action = "/run/current-system/sw/bin/poweroff";
+    powerOffOnPowerPress.event = "button/power";
+  };
+
+  # configuration for acpid
+  services.acpid.handlers = {
+    sleepOnButtonPress.enable = true;
+    sleepOnButtonPress.action = "/run/current-system/sw/bin/zzz";
+    sleepOnButtonPress.event = "button/sleep.*";
   };
 
   # no password for running poweroff/reboot/zzz/ZZZ with sudo!
