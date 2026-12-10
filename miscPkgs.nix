@@ -35,9 +35,9 @@
     pkgs.gh
     pkgs.keepassxc
     pkgs.foot
-    pkgs.cliphist
+    #pkgs.cliphist
     pkgs.wmenu
-    pkgs.wl-clipboard
+    #pkgs.wl-clipboard
     pkgs.wf-recorder
     pkgs.grim
     pkgs.slurp
