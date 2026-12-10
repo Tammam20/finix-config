@@ -13,6 +13,7 @@
     pkgs.androidenv.androidPkgs.platform-tools
     #pkgs.waydroid-nftables
     #pkgs.waydroid-helper
+    pkgs.copyq
     pkgs.gnused
     pkgs.tumbler
     pkgs.gcc
