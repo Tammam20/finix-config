@@ -10,7 +10,7 @@
 {
   services = {
     # t480
-    # thermald.enable = true;
+    thermald.enable = true;
 
     tlp.enable = true;
     tlp.settings = {
@@ -20,8 +20,8 @@
       #MEM_SLEEP_ON_AC = "deep";
       #MEM_SLEEP_ON_BAT = "deep";
 
-      PLATFORM_PROFILE_ON_AC = "performance";
-      PLATFORM_PROFILE_ON_BAT = "low-power";
+      #PLATFORM_PROFILE_ON_AC = "performance";
+      #PLATFORM_PROFILE_ON_BAT = "low-power";
 
       CPU_DRIVER_OPMODE_ON_AC = "active";
       CPU_DRIVER_OPMODE_ON_BAT = "active";
