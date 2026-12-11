@@ -43,6 +43,7 @@
           ./gui.nix
           ./imports.nix
           ./defPkgs.nix
+          ./miscMods.nix
           ./miscPkgs/t480.nix
           ./net.nix
           ./nix.nix
@@ -74,6 +75,7 @@
           ./gui.nix
           ./imports.nix
           ./defPkgs.nix
+          ./miscMods.nix
           ./miscPkgs/x390.nix
           ./net.nix
           ./nix.nix
