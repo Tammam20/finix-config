@@ -51,13 +51,8 @@
       START_CHARGE_THRESH_BAT1 = 55;
       STOP_CHARGE_THRESH_BAT1 = 60;
       NMI_WATCHDOG = 0;
-<<<<<<< HEAD
       START_CHARGE_THRESH_BAT0 = 55;
       STOP_CHARGE_THRESH_BAT0 = 60;
-=======
-      START_CHARGE_THRESH_BAT0 = 75;
-      STOP_CHARGE_THRESH_BAT0 = 80;
->>>>>>> origin/master
     };
   };
 
