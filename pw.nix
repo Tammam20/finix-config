@@ -10,7 +10,7 @@
 {
   services = {
 
-    thermald.enable = true;
+    # thermald.enable = true;
 
     tlp.enable = true;
     tlp.settings = {
@@ -18,6 +18,8 @@
       CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
       #MEM_SLEEP_ON_AC = "deep";
       #MEM_SLEEP_ON_BAT = "deep";
+      PLATFORM_PROFILE_ON_AC = "performance";
+      PLATFORM_PROFILE_ON_BAT = "low-power";
       CPU_DRIVER_OPMODE_ON_AC = "active";
       CPU_DRIVER_OPMODE_ON_BAT = "active";
       CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
@@ -49,9 +51,30 @@
       START_CHARGE_THRESH_BAT1 = 55;
       STOP_CHARGE_THRESH_BAT1 = 60;
       NMI_WATCHDOG = 0;
+<<<<<<< HEAD
       START_CHARGE_THRESH_BAT0 = 55;
       STOP_CHARGE_THRESH_BAT0 = 60;
+=======
+      START_CHARGE_THRESH_BAT0 = 75;
+      STOP_CHARGE_THRESH_BAT0 = 80;
+>>>>>>> origin/master
     };
+  };
+
+  finit.tasks.undervolt = {
+    command = "${pkgs.undervolt}/bin/undervolt --core -120 --cache 0 --uncore 0";
+    description = "undervolt";
+    #runlevel = "2345";
+    conditions = "service/dbus/ready";
+    #respawn = false;
+    #restart-max = 0;
+    remain-after-exit = true;
+  };
+
+  providers.resumeAndSuspend.hooks = {
+    undervolt.enable = true;
+    undervolt.action = "undervolt --core -120 --cache 0 --uncore 0";
+    undervolt.event = "resume";
   };
 
   /*
