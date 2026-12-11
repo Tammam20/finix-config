@@ -9,7 +9,7 @@
 
 {
   services = {
-
+    #x390
     # thermald.enable = true;
 
     tlp.enable = true;
@@ -46,13 +46,11 @@
       INTEL_GPU_MAX_FREQ_ON_BAT = 350;
       INTEL_GPU_BOOST_FREQ_ON_AC = 1100;
       INTEL_GPU_BOOST_FREQ_ON_BAT = 350;
-      SOUND_POWER_SAVE_ON_AC = 1;
-      SOUND_POWER_SAVE_ON_BAT = 1;
-      START_CHARGE_THRESH_BAT1 = 55;
-      STOP_CHARGE_THRESH_BAT1 = 60;
+
       NMI_WATCHDOG = 0;
-      START_CHARGE_THRESH_BAT0 = 55;
-      STOP_CHARGE_THRESH_BAT0 = 60;
+
+      START_CHARGE_THRESH_BAT0 = 75;
+      STOP_CHARGE_THRESH_BAT0 = 80;
     };
   };
 

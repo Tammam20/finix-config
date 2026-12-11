@@ -9,7 +9,7 @@
 
 {
   services = {
-
+    # t480
     # thermald.enable = true;
 
     tlp.enable = true;
@@ -51,25 +51,7 @@
       START_CHARGE_THRESH_BAT1 = 55;
       STOP_CHARGE_THRESH_BAT1 = 60;
       NMI_WATCHDOG = 0;
-      START_CHARGE_THRESH_BAT0 = 55;
-      STOP_CHARGE_THRESH_BAT0 = 60;
     };
-  };
-
-  finit.tasks.undervolt = {
-    command = "${pkgs.undervolt}/bin/undervolt --core -120 --cache 0 --uncore 0";
-    description = "undervolt";
-    #runlevel = "2345";
-    conditions = "service/dbus/ready";
-    #respawn = false;
-    #restart-max = 0;
-    remain-after-exit = true;
-  };
-
-  providers.resumeAndSuspend.hooks = {
-    undervolt.enable = true;
-    undervolt.action = "undervolt --core -120 --cache 0 --uncore 0";
-    undervolt.event = "resume";
   };
 
   /*
