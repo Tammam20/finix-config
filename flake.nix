@@ -42,6 +42,7 @@
           ./boot/t480.nix
           ./gui.nix
           ./imports.nix
+          ./defPkgs.nix
           ./miscPkgs/t480.nix
           ./net.nix
           ./nix.nix
@@ -72,6 +73,7 @@
           ./boot/x390.nix
           ./gui.nix
           ./imports.nix
+          ./defPkgs.nix
           ./miscPkgs/x390.nix
           ./net.nix
           ./nix.nix
