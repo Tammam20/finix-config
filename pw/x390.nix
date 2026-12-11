@@ -71,7 +71,7 @@
   };
 
   finit.tasks.undervolt = {
-    command = "${pkgs.undervolt}/bin/undervolt --core -120 --cache 0 --uncore 0";
+    command = "${pkgs.undervolt}/bin/undervolt -v --core -150 --cache 0 --uncore 0";
     description = "undervolt";
     #runlevel = "2345";
     conditions = "service/dbus/ready";
@@ -82,7 +82,7 @@
 
   providers.resumeAndSuspend.hooks = {
     undervolt.enable = true;
-    undervolt.action = "undervolt --core -120 --cache 0 --uncore 0";
+    undervolt.action = "undervolt --core -150 --cache 0 --uncore 0";
     undervolt.event = "resume";
   };
 
