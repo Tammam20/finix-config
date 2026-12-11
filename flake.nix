@@ -39,18 +39,17 @@
         };
 
         modules = [
-          ./boot.nix
+          ./boot/t480.nix
           ./gui.nix
           ./imports.nix
-          ./miscPkgs.nix
+          ./miscPkgs/t480.nix
           ./net.nix
           ./nix.nix
-          ./pw.nix
+          ./pw/t480.nix
           ./shell.nix
-          ./t480.nix
           ./users.nix
           #./validity.nix
-          #./virtualisation.nix
+          #./virt
           ./zzz.nix
           community-modules.nixosModules.fastfetch
           community-modules.nixosModules.cups
@@ -70,18 +69,17 @@
         };
 
         modules = [
-          ./boot.nix
+          ./boot/x390.nix
           ./gui.nix
           ./imports.nix
-          ./miscPkgs.nix
+          ./miscPkgs/x390.nix
           ./net.nix
           ./nix.nix
-          ./pw.nix
+          ./pw/x390.nix
           ./shell.nix
-          ./x390.nix
           ./users.nix
           #./validity.nix
-          #./virtualisation.nix
+          #./virt
           ./zzz.nix
           community-modules.nixosModules.fastfetch
           community-modules.nixosModules.cups
