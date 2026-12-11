@@ -10,7 +10,7 @@
 
 {
   environment.systemPackages = [
-    pkgs.undervolt
+    #pkgs.undervolt
   ];
 
 }

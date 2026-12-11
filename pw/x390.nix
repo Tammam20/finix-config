@@ -70,21 +70,23 @@
 
   };
 
-  finit.tasks.undervolt = {
-    command = "${pkgs.undervolt}/bin/undervolt -v --core -150 --cache 0 --uncore 0";
-    description = "undervolt";
-    #runlevel = "2345";
-    conditions = "service/tlp/ready";
-    #respawn = false;
-    #restart-max = 0;
-    remain-after-exit = true;
-  };
+  /*
+    finit.tasks.undervolt = {
+      command = "${pkgs.undervolt}/bin/undervolt -v --core -150 --cache 0 --uncore 0";
+      description = "undervolt";
+      #runlevel = "2345";
+      conditions = "service/dbus/ready";
+      #respawn = false;
+      #restart-max = 0;
+      remain-after-exit = true;
+    };
 
-  providers.resumeAndSuspend.hooks = {
-    undervolt.enable = true;
-    undervolt.action = "undervolt --core -150 --cache 0 --uncore 0";
-    undervolt.event = "resume";
-  };
+    providers.resumeAndSuspend.hooks = {
+      undervolt.enable = true;
+      undervolt.action = "undervolt --core -150 --cache 0 --uncore 0";
+      undervolt.event = "resume";
+    };
+  */
 
   /*
     	      power-profiles-daemon.enable = true;
