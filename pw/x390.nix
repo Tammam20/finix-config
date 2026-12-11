@@ -74,7 +74,7 @@
     command = "${pkgs.undervolt}/bin/undervolt -v --core -150 --cache 0 --uncore 0";
     description = "undervolt";
     #runlevel = "2345";
-    conditions = "service/dbus/ready";
+    conditions = "service/tlp/ready";
     #respawn = false;
     #restart-max = 0;
     remain-after-exit = true;
