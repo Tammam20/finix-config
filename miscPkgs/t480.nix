@@ -11,6 +11,7 @@
 {
   environment.systemPackages = [
     #pkgs.undervolt
+    pkgs.kicad
   ];
 
 }
