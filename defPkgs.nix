@@ -37,7 +37,7 @@
     pkgs.foot
     #pkgs.cliphist
     pkgs.wmenu
-    #pkgs.wl-clipboard
+    pkgs.wl-clipboard
     pkgs.wf-recorder
     pkgs.grim
     pkgs.slurp
