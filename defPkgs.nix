@@ -20,6 +20,8 @@
     pkgs.xdg-utils
     pkgs.adwaita-qt
     pkgs.adwaita-qt6
+    pkgs.curl
+    pkgs.qpdf
     #pkgs.bluez
     #pkgs.blueman
     #pkgs.vim
