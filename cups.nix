@@ -48,17 +48,15 @@ let
 
     <Location />
       Order allow,deny
-      Allow localhost
+      Allow all
     </Location>
     <Location /admin>
       Order allow,deny
-      Allow localhost
+      Allow all
     </Location>
     <Location /admin/conf>
-      AuthType Basic
-      Require user @SYSTEM
       Order allow,deny
-      Allow localhost
+      Allow all
     </Location>
   '';
 in
@@ -220,8 +218,6 @@ in
 
     users.groups.lpadmin = { };
     users.groups.lp = lib.mkIf (cfg.group == "lp") { };
-
-    
 
   };
 }
