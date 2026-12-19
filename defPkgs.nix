@@ -32,7 +32,7 @@
     pkgs.iputils
     pkgs.iproute2
     pkgs.ungoogled-chromium
-    pkgs.onlyoffice-desktopeditors
+    pkgs.libreoffice
     pkgs.dino
     pkgs.chezmoi
     pkgs.gh
