@@ -28,7 +28,30 @@
       "lpadmin"
       "root"
     ];
+    cups.settings = ''
+      SystemGroup root wheel lpadmin
 
+      ServerBin ${bindir}/lib/cups
+      DataDir ${bindir}/share/cups
+      DocumentRoot ${cups.out}/share/doc/cups
+
+      AccessLog syslog
+      ErrorLog syslog
+      PageLog syslog
+
+      TempDir ${cfg.tempDir}
+
+      SetEnv PATH /var/lib/cups/path/lib/cups/filter:/var/lib/cups/path/bin
+
+      # User and group used to run external programs, including
+      # those that actually send the job to the printer.  Note that
+      # Udev sets the group of printer devices to `lp', so we want
+      # these programs to run as `lp' as well.
+      User cups
+      Group lp
+
+      ${cfg.extraFilesConf}
+    '';
     # vpn
     cloudflare-warp.enable = true;
 
