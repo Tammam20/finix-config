@@ -47,17 +47,16 @@ let
 
     <Location />
       Order allow,deny
-      Allow localhost
+      Allow all
     </Location>
     <Location /admin>
       Order allow,deny
-      Allow localhost
+      Allow all
     </Location>
     <Location /admin/conf>
       AuthType Basic
-      Require user @SYSTEM
       Order allow,deny
-      Allow localhost
+      Allow all
     </Location>
   '';
 in
