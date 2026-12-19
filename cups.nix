@@ -58,6 +58,31 @@ let
       Allow all
     </Location>
   '';
+
+  # Default cupsd.conf — only placed if /etc/cups/cupsd.conf doesn't exist
+  defaultCupsFilesConf = pkgs.writeText "cups-files.conf" ''
+    	  SystemGroup root wheel lpadmin
+
+          ServerBin ${bindir}/lib/cups
+          DataDir ${bindir}/share/cups
+          DocumentRoot ${cfg.package.out}/share/doc/cups
+
+          AccessLog syslog
+          ErrorLog syslog
+          PageLog syslog
+
+          SetEnv PATH /var/lib/cups/path/lib/cups/filter:/var/lib/cups/path/bin
+
+          # User and group used to run external programs, including
+          # those that actually send the job to the printer.  Note that
+          # Udev sets the group of printer devices to `lp', so we want
+          # these programs to run as `lp' as well.
+          User cups
+          Group lp
+
+          ${cfg.extraFilesConf}
+      	  '';
+
 in
 {
   options.services.cups = {
@@ -72,68 +97,6 @@ in
     drivers = lib.mkOption {
       type = with lib.types; listOf package;
       default = [ ];
-    };
-    settings = lib.mkOption {
-      type = lib.types.submodule {
-        freeformType = format.type;
-        options = {
-          SystemGroup = lib.mkOption {
-            type = with lib.types; listOf str;
-            default = [
-              "root"
-              "wheel"
-              "lpadmin"
-            ];
-            apply = lib.concatStringsSep " ";
-            description = "Specifies the group(s) to use for @SYSTEM group authentication.";
-          };
-
-          ServerBin = lib.mkOption {
-            type = lib.types.str;
-            default = "${bindir}/lib/cups";
-            description = "Specifies the directory containing the backends, CGI programs, filters, helper programs, notifiers, and port monitors.";
-          };
-
-          DataDir = lib.mkOption {
-            type = lib.types.str;
-            default = "${bindir}/share/cups";
-            description = "Specifies the directory where data files can be found.";
-          };
-
-          DocumentRoot = lib.mkOption {
-            type = lib.types.str;
-            default = "${cfg.package.out}/share/doc/cups";
-            description = "Specifies the root directory for the CUPS web interface content.";
-          };
-
-          SetEnv = lib.mkOption {
-            type = with lib.types; attrsOf str;
-            default = { };
-            apply = lib.mapAttrsToList (k: v: "${k} ${v}");
-            description = "Set the specified environment variable to be passed to child processes. Note: the standard CUPS filter and backend environment variables cannot be overridden using this directive.";
-          };
-
-          AccessLog = lib.mkOption {
-            type = lib.types.str;
-            default = "stderr";
-            description = ''Defines the access log filename. Specifying a blank filename disables access log generation. The value "stderr" causes log entries to be sent to the standard error file when the scheduler is running in the foreground, or to the system log daemon when run in the background. The value "syslog" causes log entries to be sent to the system log daemon.'';
-          };
-
-          ErrorLog = lib.mkOption {
-            type = lib.types.str;
-            default = "stderr";
-            description = ''Defines the error log filename. Specifying a blank filename disables error log generation. The value "stderr" causes log entries to be sent to the standard error file when the scheduler is running in the foreground, or to the system log daemon when run in the background. The value "syslog" causes log entries to be sent to the system log daemon.'';
-          };
-
-          PageLog = lib.mkOption {
-            type = lib.types.str;
-            default = "stderr";
-            description = ''Defines the page log filename. The value "stderr" causes log entries to be sent to the standard error file when the scheduler is running in the foreground, or to the system log daemon when run in the background. The value "syslog" causes log entries to be sent to the system log daemon. Specifying a blank filename disables page log generation.'';
-          };
-        };
-      };
-      default = { };
-      description = "Settings for cups-files.conf. See cups-files.conf(5).";
     };
 
     user = lib.mkOption {
@@ -189,7 +152,7 @@ in
     finit.services.cups = {
       description = "CUPS printing daemon";
       conditions = "service/syslogd/ready";
-      command = "${cfg.package.out}/sbin/cupsd -f -c /etc/cups/cupsd.conf -s ${format.generate "cups-files.conf" cfg.settings}";
+      command = "${cfg.package.out}/sbin/cupsd -f -c /etc/cups/cupsd.conf -s /etc/cups-files.conf";
       log = true;
     };
 
@@ -203,6 +166,7 @@ in
 
       # place default cupsd.conf only if one doesn't already exist
       "C /etc/cups/cupsd.conf - - - - ${defaultCupsdConf}"
+      "C /etc/cups/cupsd.conf - - - - ${defaultCupsFilesConf}"
       "f /etc/cups/snmp.conf - - - - Address @LOCAL"
       "f /etc/cups/client.conf"
     ];
