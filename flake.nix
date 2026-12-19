@@ -50,7 +50,6 @@
           ./pw/t480.nix
           ./shell.nix
           ./users.nix
-          ./cups.nix
           #./validity.nix
           #./virt
           ./zzz.nix
@@ -83,7 +82,6 @@
           ./pw/x390.nix
           ./shell.nix
           ./users.nix
-          ./cups.nix
           #./validity.nix
           #./virt
           ./zzz.nix

@@ -26,4 +26,14 @@
   # additional audio
   users.groups.audio.gid = config.ids.gids.audio;
 
+  # Allow passwordless printer admin for members of wheel group
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+        if (action.id == "org.opensuse.cupspkhelper.mechanism.all-edit" &&
+            subject.isInGroup("wheel")){
+            return polkit.Result.YES;
+        }
+    });
+  '';
+
 }
