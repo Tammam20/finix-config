@@ -31,6 +31,7 @@
     zzz
     limine
     tlp
+    udev
     #power-profiles-daemon
     bash
     nano
