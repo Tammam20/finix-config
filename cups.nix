@@ -54,7 +54,6 @@ let
       Allow all
     </Location>
     <Location /admin/conf>
-      AuthType Basic
       Order allow,deny
       Allow all
     </Location>
