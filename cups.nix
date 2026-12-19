@@ -128,13 +128,6 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable {
-    services.cups.settings = {
-      SetEnv.PATH = "${bindir}/lib/cups/filter:${bindir}/bin";
-
-      User = lib.mkForce cfg.user;
-      Group = lib.mkForce cfg.group;
-    };
 
     # boot.blacklistedKernelModules = [ "usblp" ];
     environment.etc."modprobe.d/usblp.conf".text = ''
