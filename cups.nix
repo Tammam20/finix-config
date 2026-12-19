@@ -128,51 +128,50 @@ in
     };
   };
 
+  # boot.blacklistedKernelModules = [ "usblp" ];
+  environment.etc."modprobe.d/usblp.conf".text = ''
+    blacklist usblp
+  '';
 
-    # boot.blacklistedKernelModules = [ "usblp" ];
-    environment.etc."modprobe.d/usblp.conf".text = ''
-      blacklist usblp
-    '';
+  providers.devices.mdev.rules = lib.mkBefore ''
+    -SUBSYSTEM=usb;DEVTYPE=usb_device;.* root:root 0660 @${chgrpPrinter}
+  '';
 
-    providers.devices.mdev.rules = lib.mkBefore ''
-      -SUBSYSTEM=usb;DEVTYPE=usb_device;.* root:root 0660 @${chgrpPrinter}
-    '';
+  providers.devices.udev.packages = cfg.drivers;
 
-    providers.devices.udev.packages = cfg.drivers;
+  environment.systemPackages = [ cfg.package.out ];
 
-    environment.systemPackages = [ cfg.package.out ];
-
-    finit.services.cups = {
-      description = "CUPS printing daemon";
-      conditions = "service/syslogd/ready";
-      command = "${cfg.package.out}/sbin/cupsd -f -c /etc/cups/cupsd.conf -s /etc/cups-files.conf";
-      log = true;
-    };
-
-    finit.tmpfiles.rules = [
-      "d /etc/cups 0755 root ${cfg.group}"
-      "d /run/cups 0755 root ${cfg.group}"
-      "d /var/cache/cups 0700 root ${cfg.group}"
-      "d /var/lib/cups 0755 root ${cfg.group}"
-      "d /var/spool/cups 0700 root ${cfg.group}"
-      "d /var/spool/cups/tmp 0700 root ${cfg.group}"
-
-      # place default cupsd.conf only if one doesn't already exist
-      "C /etc/cups/cupsd.conf - - - - ${defaultCupsdConf}"
-      "C /etc/cups/cupsd.conf - - - - ${defaultCupsFilesConf}"
-      "f /etc/cups/snmp.conf - - - - Address @LOCAL"
-      "f /etc/cups/client.conf"
-    ];
-
-    users.users = lib.optionalAttrs (cfg.user == "cups") {
-      cups = {
-        inherit (cfg) group;
-
-        description = "CUPS printing services";
-      };
-    };
-
-    users.groups.lpadmin = { };
-    users.groups.lp = lib.mkIf (cfg.group == "lp") { };
+  finit.services.cups = {
+    description = "CUPS printing daemon";
+    conditions = "service/syslogd/ready";
+    command = "${cfg.package.out}/sbin/cupsd -f -c /etc/cups/cupsd.conf -s /etc/cups-files.conf";
+    log = true;
   };
+
+  finit.tmpfiles.rules = [
+    "d /etc/cups 0755 root ${cfg.group}"
+    "d /run/cups 0755 root ${cfg.group}"
+    "d /var/cache/cups 0700 root ${cfg.group}"
+    "d /var/lib/cups 0755 root ${cfg.group}"
+    "d /var/spool/cups 0700 root ${cfg.group}"
+    "d /var/spool/cups/tmp 0700 root ${cfg.group}"
+
+    # place default cupsd.conf only if one doesn't already exist
+    "C /etc/cups/cupsd.conf - - - - ${defaultCupsdConf}"
+    "C /etc/cups/cupsd.conf - - - - ${defaultCupsFilesConf}"
+    "f /etc/cups/snmp.conf - - - - Address @LOCAL"
+    "f /etc/cups/client.conf"
+  ];
+
+  users.users = lib.optionalAttrs (cfg.user == "cups") {
+    cups = {
+      inherit (cfg) group;
+
+      description = "CUPS printing services";
+    };
+  };
+
+  users.groups.lpadmin = { };
+  users.groups.lp = lib.mkIf (cfg.group == "lp") { };
+
 }
