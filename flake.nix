@@ -50,6 +50,7 @@
           ./pw/t480.nix
           ./shell.nix
           ./users.nix
+          ./cups.nix
           #./validity.nix
           #./virt
           ./zzz.nix
@@ -82,11 +83,12 @@
           ./pw/x390.nix
           ./shell.nix
           ./users.nix
+          ./cups.nix
           #./validity.nix
           #./virt
           ./zzz.nix
           community-modules.nixosModules.fastfetch
-          community-modules.nixosModules.cups
+          #community-modules.nixosModules.cups
           community-modules.nixosModules.cloudflare-warp
           #community-modules.nixosModules.preservation
           { nixpkgs.pkgs = pkgs; }
