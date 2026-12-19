@@ -23,6 +23,11 @@
     # printing
     cups.enable = true;
     cups.drivers = [ pkgs.canon-capt ];
+    cups.settings.SystemGroup = [
+      "wheel"
+      "lpadmin"
+      "root"
+    ];
 
     # vpn
     cloudflare-warp.enable = true;
