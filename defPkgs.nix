@@ -108,8 +108,8 @@
     pkgs.man
     #pkgs.lutris
     #pkgs.protonup-qt
-    #pkgs.steam
-    #pkgs.steam-run
+    pkgs.steam
+    pkgs.steam-run
     pkgs.rvgl-launcher
     #pkgs.localsend
     #pkgs.appimage-run
