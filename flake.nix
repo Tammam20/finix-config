@@ -50,7 +50,7 @@
           ./pw/t480.nix
           ./shell.nix
           ./users.nix
-          ./cups.nix
+          #./cups.nix
           #./validity.nix
           #./virt
           ./zzz.nix
