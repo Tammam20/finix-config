@@ -21,8 +21,8 @@
     bluetooth.settings.Policy.AutoEnable = false;
 
     # printing
-    cups.enable = true;
-    cups.drivers = [ pkgs.canon-capt ];
+    #cups.enable = true;
+    #cups.drivers = [ pkgs.canon-capt ];
 
     # vpn
     cloudflare-warp.enable = true;
