@@ -1,32 +1,27 @@
 {
   pkgs,
-  lib,
+  #lib,
   ...
 }:
-
-  format = pkgs.formats.keyValue {
-    listsAsDuplicateKeys = true;
-    mkKeyValue = lib.generators.mkKeyValueDefault { } " ";
-  };
-
-  # chgrp USB devices that have a printer interface (class 07)
-  chgrpPrinter = pkgs.writeShellScript "mdevd-chgrp-printer" ''
-    for iface in /sys/$DEVPATH/*/bInterfaceClass; do
-      [ -f "$iface" ] && read cls < "$iface" && [ "$cls" = "07" ] && chgrp ${cfg.group} /dev/$MDEV && exit 0
-    done
-  '';
+let
+  /*
+    format = pkgs.formats.keyValue {
+      listsAsDuplicateKeys = true;
+      mkKeyValue = lib.generators.mkKeyValueDefault { } " ";
+    };
+  */
 
   # Merge CUPS outputs + filters + drivers into one ServerBin tree
   bindir = pkgs.buildEnv {
     name = "cups-progs";
     paths = [
-      package.out
+      pkgs.cups
       pkgs.libcupsfilters
       pkgs.cups-filters
       pkgs.ghostscript
       pkgs.canon-capt
-    ]
-    ++ drivers;
+    ];
+
     pathsToLink = [
       "/lib"
       "/share/cups"
@@ -63,7 +58,7 @@
 
           ServerBin ${bindir}/lib/cups
           DataDir ${bindir}/share/cups
-          DocumentRoot ${cfg.package.out}/share/doc/cups
+          DocumentRoot ${pkgs.cups}/share/doc/cups
 
           AccessLog syslog
           ErrorLog syslog
@@ -77,8 +72,6 @@
           # these programs to run as `lp' as well.
           User cups
           Group lp
-
-          ${cfg.extraFilesConf}
       	  '';
 
 in
@@ -89,37 +82,41 @@ in
     blacklist usblp
   '';
 
- /* providers.devices.mdev.rules = lib.mkBefore ''
-    -SUBSYSTEM=usb;DEVTYPE=usb_device;.* root:root 0660 @${chgrpPrinter}
-  '';*/
+  /*
+    providers.devices.mdev.rules = lib.mkBefore ''
+      -SUBSYSTEM=usb;DEVTYPE=usb_device;.* root:root 0660 @${chgrpPrinter}
+    '';
+  */
 
-  providers.devices.udev.packages = ;
+  providers.devices.udev.packages = [
 
-  environment.systemPackages = [ package.out ];
+  ];
+
+  environment.systemPackages = [ pkgs.cups ];
 
   finit.services.cups = {
     description = "CUPS printing daemon";
     conditions = "service/syslogd/ready";
-    command = "${cfg.package.out}/sbin/cupsd -f -c /etc/cups/cupsd.conf -s /etc/cups-files.conf";
+    command = "${pkgs.cups}/sbin/cupsd -f -c /etc/cups/cupsd.conf -s /etc/cups-files.conf";
     log = true;
   };
 
   finit.tmpfiles.rules = [
-    "d /etc/cups 0755 root ${cfg.group}"
-    "d /run/cups 0755 root ${cfg.group}"
-    "d /var/cache/cups 0700 root ${cfg.group}"
-    "d /var/lib/cups 0755 root ${cfg.group}"
-    "d /var/spool/cups 0700 root ${cfg.group}"
-    "d /var/spool/cups/tmp 0700 root ${cfg.group}"
+    "d /etc/cups 0755 root lp"
+    "d /run/cups 0755 root lp"
+    "d /var/cache/cups 0700 root lp"
+    "d /var/lib/cups 0755 root lp"
+    "d /var/spool/cups 0700 root lp"
+    "d /var/spool/cups/tmp 0700 root lp"
 
     # place default cupsd.conf only if one doesn't already exist
     "C /etc/cups/cupsd.conf - - - - ${defaultCupsdConf}"
-    "C /etc/cups/cupsd.conf - - - - ${defaultCupsFilesConf}"
+    "C /etc/cups/cups-files.conf - - - - ${defaultCupsFilesConf}"
     "f /etc/cups/snmp.conf - - - - Address @LOCAL"
     "f /etc/cups/client.conf"
   ];
 
-  users.users.cups = {};
+  users.users.cups = { };
 
   users.groups.lpadmin = { };
   users.groups.lp = { };
