@@ -59,7 +59,7 @@ let
     </Location>
   '';
 
-  # Default cupsd.conf — only placed if /etc/cups/cupsd.conf doesn't exist
+  # Default cupsd.conf — only placed if /etc/cups/cups-files.conf doesn't exist
   defaultCupsFilesConf = pkgs.writeText "cups-files.conf" ''
     	  SystemGroup root wheel lpadmin
 
