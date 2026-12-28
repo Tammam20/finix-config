@@ -101,7 +101,7 @@ in
   finit.services.cups = {
     description = "CUPS printing daemon";
     conditions = "service/syslogd/ready";
-    command = "${pkgs.cups}/sbin/cupsd -f -c /etc/cups/cupsd.conf -s /etc/cups-files.conf";
+    command = "${pkgs.cups}/sbin/cupsd -f -c /etc/cups/cupsd.conf -s /etc/cups/cups-files.conf";
     log = true;
   };
 
