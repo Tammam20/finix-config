@@ -120,11 +120,11 @@ in
     "f /etc/cups/client.conf"
   ];
 
-  users.users.cups = {
-    extraGroups = [ "lp" ];
-  };
+  users.users.cups = { };
 
   users.groups.lpadmin = { };
-  users.groups.lp = { };
+  users.groups.lp = {
+    members = [ "cups" ];
+  };
 
 }
