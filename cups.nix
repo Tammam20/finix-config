@@ -116,7 +116,9 @@ in
     "f /etc/cups/client.conf"
   ];
 
-  users.users.cups = { };
+  users.users.cups = {
+    extraGroups = [ "lp" ];
+  };
 
   users.groups.lpadmin = { };
   users.groups.lp = { };
