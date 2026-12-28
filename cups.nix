@@ -1,11 +1,8 @@
 {
-  config,
   pkgs,
   lib,
   ...
 }:
-let
-  cfg = config.services.cups;
 
   format = pkgs.formats.keyValue {
     listsAsDuplicateKeys = true;
@@ -23,12 +20,13 @@ let
   bindir = pkgs.buildEnv {
     name = "cups-progs";
     paths = [
-      cfg.package.out
+      package.out
       pkgs.libcupsfilters
       pkgs.cups-filters
       pkgs.ghostscript
+      pkgs.canon-capt
     ]
-    ++ cfg.drivers;
+    ++ drivers;
     pathsToLink = [
       "/lib"
       "/share/cups"
@@ -85,61 +83,19 @@ let
 
 in
 {
-  options.services.cups = {
-    enable = lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-    };
-    package = lib.mkOption {
-      type = lib.types.package;
-      default = pkgs.cups;
-    };
-    drivers = lib.mkOption {
-      type = with lib.types; listOf package;
-      default = [ ];
-    };
-
-    user = lib.mkOption {
-      type = lib.types.str;
-      default = "cups";
-      description = ''
-        User account under which `cups` executes external programs.
-
-        ::: {.note}
-        If left as the default value this user will automatically be created
-        on system activation, otherwise you are responsible for
-        ensuring the user exists before the `cups` service starts.
-        :::
-      '';
-    };
-
-    group = lib.mkOption {
-      type = lib.types.str;
-      default = "lp";
-      description = ''
-        Group account under which `cups` executes external programs.
-
-        ::: {.note}
-        If left as the default value this group will automatically be created
-        on system activation, otherwise you are responsible for
-        ensuring the group exists before the `cups` service starts.
-        :::
-      '';
-    };
-  };
 
   # boot.blacklistedKernelModules = [ "usblp" ];
   environment.etc."modprobe.d/usblp.conf".text = ''
     blacklist usblp
   '';
 
-  providers.devices.mdev.rules = lib.mkBefore ''
+ /* providers.devices.mdev.rules = lib.mkBefore ''
     -SUBSYSTEM=usb;DEVTYPE=usb_device;.* root:root 0660 @${chgrpPrinter}
-  '';
+  '';*/
 
-  providers.devices.udev.packages = cfg.drivers;
+  providers.devices.udev.packages = ;
 
-  environment.systemPackages = [ cfg.package.out ];
+  environment.systemPackages = [ package.out ];
 
   finit.services.cups = {
     description = "CUPS printing daemon";
@@ -163,15 +119,9 @@ in
     "f /etc/cups/client.conf"
   ];
 
-  users.users = lib.optionalAttrs (cfg.user == "cups") {
-    cups = {
-      inherit (cfg) group;
-
-      description = "CUPS printing services";
-    };
-  };
+  users.users.cups = {};
 
   users.groups.lpadmin = { };
-  users.groups.lp = lib.mkIf (cfg.group == "lp") { };
+  users.groups.lp = { };
 
 }
