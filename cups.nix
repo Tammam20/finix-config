@@ -89,7 +89,11 @@ in
   */
 
   providers.devices.udev.packages = [
-
+    pkgs.cups
+    pkgs.libcupsfilters
+    pkgs.cups-filters
+    pkgs.ghostscript
+    pkgs.canon-capt
   ];
 
   environment.systemPackages = [ pkgs.cups ];
