@@ -44,4 +44,13 @@
   ];
 
   environment.variables.MANPATH = "/run/current-system/sw/share/man";
+
+  # written by claude
+  # the module needs `pkgs` in its arguments
+  security.pam.services.cups.text = ''
+    auth     required ${pkgs.pam}/lib/security/pam_unix.so
+    account  required ${pkgs.pam}/lib/security/pam_unix.so
+    password required ${pkgs.pam}/lib/security/pam_unix.so
+    session  required ${pkgs.pam}/lib/security/pam_unix.so
+  '';
 }
