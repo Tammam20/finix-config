@@ -40,6 +40,7 @@
     5353
     1900
     2310
+    21027
   ];
 
   providers.firewall.allowedTCPPortRanges = [
